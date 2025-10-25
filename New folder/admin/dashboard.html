@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - JobSplore</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <nav class="admin-nav">
+                <div class="admin-brand">
+                    <i class="fas fa-briefcase"></i>
+                    <span>JobSplore Admin</span>
+                </div>
+                <div class="admin-menu">
+                    <a href="dashboard.html" class="active">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="jobs.html">
+                        <i class="fas fa-briefcase"></i> Jobs
+                    </a>
+                    <a href="applications.html">
+                        <i class="fas fa-file-alt"></i> Applications
+                    </a>
+                    <a href="users.html">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                </div>
+                <div class="admin-user-info">
+                    <div class="admin-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="adminName">Admin</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-container">
+        <div class="admin-page-header">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome back! Here's what's happening with your job board today.</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalJobs">45</h3>
+                    <p>Total Jobs Posted</p>
+                    <small><i class="fas fa-arrow-up"></i> +12% from last month</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalApplications">328</h3>
+                    <p>Total Applications</p>
+                    <small><i class="fas fa-arrow-up"></i> +23% from last month</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalUsers">1,234</h3>
+                    <p>Registered Users</p>
+                    <small><i class="fas fa-arrow-up"></i> +8% from last month</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalCompanies">67</h3>
+                    <p>Active Companies</p>
+                    <small><i class="fas fa-arrow-up"></i> +5% from last month</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Recent Jobs -->
+            <div class="content-card">
+                <h2><i class="fas fa-briefcase"></i> Recent Jobs</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                            <th>Applications</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentJobsTable">
+                        <tr>
+                            <td>Senior Frontend Developer</td>
+                            <td>TechCorp Inc.</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>24</td>
+                            <td>
+                                <button class="action-btn" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn delete" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>UX/UI Designer</td>
+                            <td>DesignHub</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>18</td>
+                            <td>
+                                <button class="action-btn" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn delete" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Marketing Manager</td>
+                            <td>Growth Labs</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>12</td>
+                            <td>
+                                <button class="action-btn" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn delete" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Data Scientist</td>
+                            <td>AI Solutions</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>31</td>
+                            <td>
+                                <button class="action-btn" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn delete" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recent Activity & Quick Actions -->
+            <div>
+                <!-- Recent Activity -->
+                <div class="content-card" style="margin-bottom: 2rem;">
+                    <h2><i class="fas fa-clock"></i> Recent Activity</h2>
+                    <ul class="activity-list" id="activityList">
+                        <li class="activity-item">
+                            <h4>New Application Received</h4>
+                            <p>John Doe applied for Senior Frontend Developer</p>
+                            <small>2 minutes ago</small>
+                        </li>
+                        <li class="activity-item">
+                            <h4>Job Posted</h4>
+                            <p>Marketing Manager position posted by Growth Labs</p>
+                            <small>1 hour ago</small>
+                        </li>
+                        <li class="activity-item">
+                            <h4>New User Registration</h4>
+                            <p>Sarah Smith registered as a job seeker</p>
+                            <small>3 hours ago</small>
+                        </li>
+                        <li class="activity-item">
+                            <h4>Application Status Updated</h4>
+                            <p>Application #1234 marked as reviewed</p>
+                            <small>5 hours ago</small>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="content-card">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="window.location.href='post-job.html'">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Post New Job</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="window.location.href='applications.html'">
+                            <i class="fas fa-file-alt"></i>
+                            <span>View Applications</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="window.location.href='users.html'">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Manage Users</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="generateReport()">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Generate Report</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="admin-auth.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

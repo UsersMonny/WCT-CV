@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications - JobSplore Admin</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <nav class="admin-nav">
+                <div class="admin-brand">
+                    <i class="fas fa-briefcase"></i>
+                    <span>JobSplore Admin</span>
+                </div>
+                <div class="admin-menu">
+                    <a href="dashboard.html">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="jobs.html">
+                        <i class="fas fa-briefcase"></i> Jobs
+                    </a>
+                    <a href="applications.html" class="active">
+                        <i class="fas fa-file-alt"></i> Applications
+                    </a>
+                    <a href="users.html">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                </div>
+                <div class="admin-user-info">
+                    <div class="admin-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="adminName">Admin</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-container">
+        <div class="admin-page-header">
+            <h1><i class="fas fa-file-alt"></i> Application Management</h1>
+            <p>View and manage job applications</p>
+        </div>
+
+        <div class="content-card" style="text-align: center; padding: 4rem 2rem;">
+            <i class="fas fa-tools" style="font-size: 4rem; color: #667eea; margin-bottom: 1.5rem;"></i>
+            <h2 style="color: var(--text-dark); margin-bottom: 1rem;">Coming Soon</h2>
+            <p style="color: var(--text-light); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                The application management system is currently under development. 
+                This feature will allow you to view, filter, and manage all job applications in one place.
+            </p>
+            <div style="background: #f9fafb; padding: 2rem; border-radius: 1rem; max-width: 700px; margin: 0 auto;">
+                <h3 style="color: var(--text-dark); margin-bottom: 1rem;">
+                    <i class="fas fa-list-check"></i> Planned Features:
+                </h3>
+                <ul style="text-align: left; color: var(--text-light); line-height: 2;">
+                    <li><i class="fas fa-check" style="color: #10b981;"></i> View all applications in one place</li>
+                    <li><i class="fas fa-check" style="color: #10b981;"></i> Filter by job, status, and date</li>
+                    <li><i class="fas fa-check" style="color: #10b981;"></i> Update application status (Pending, Reviewed, Accepted, Rejected)</li>
+                    <li><i class="fas fa-check" style="color: #10b981;"></i> View applicant details and CV</li>
+                    <li><i class="fas fa-check" style="color: #10b981;"></i> Download CVs</li>
+                    <li><i class="fas fa-check" style="color: #10b981;"></i> Send email notifications to applicants</li>
+                    <li><i class="fas fa-check" style="color: #10b981;"></i> Add notes and comments</li>
+                    <li><i class="fas fa-check" style="color: #10b981;"></i> Export application data</li>
+                </ul>
+            </div>
+            <button class="btn btn-primary" onclick="window.location.href='dashboard.html'" style="margin-top: 2rem;">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+        </div>
+    </main>
+
+    <script src="admin-auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+
+            const adminNameElement = document.getElementById('adminName');
+            if (adminNameElement) {
+                adminNameElement.textContent = user.name || 'Admin';
+            }
+        });
+    </script>
+</body>
+</html>
